@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Horizon Hotel — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,sans-serif;background:#f5f1e9;color:#191a17;padding:40px 6%}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap;gap:12px}
+  h1{font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:600}
+  .btn{background:#b7965f;color:#fff;padding:11px 20px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;text-decoration:none;font-weight:600}
+  .card{background:#fff;border:1px solid #d9d1c4;padding:20px;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:720px}
+  th,td{padding:13px 12px;text-align:left;border-bottom:1px solid #ebe5da;font-size:13px}
+  th{color:#777269;font-size:10px;letter-spacing:1.8px;text-transform:uppercase}
+  .empty{text-align:center;padding:36px;color:#777269}
+</style>
+</head>
+<body>
+  <header>
+    <h1>Grand Horizon Hotel — Bookings Admin</h1>
+    <a href="/" class="btn">← Back to Website</a>
+  </header>
+  <div class="card">
+    {% if bookings %}
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Guest</th><th>Email</th><th>Room / Suite</th><th>Check-In</th><th>Check-Out</th><th>Guests</th><th>Booked At</th></tr>
+      </thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr>
+          <td>#{{ b['id'] }}</td>
+          <td><strong>{{ b['guest_name'] }}</strong></td>
+          <td>{{ b['email'] }}</td>
+          <td>{{ b['room_type'] }}</td>
+          <td>{{ b['check_in'] }}</td>
+          <td>{{ b['check_out'] }}</td>
+          <td>{{ b['guests'] }}</td>
+          <td>{{ b['created_at'] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty">No bookings yet. Click "Check Availability" on the home page to create one.</div>
+    {% endif %}
+  </div>
+</body>
+</html>
